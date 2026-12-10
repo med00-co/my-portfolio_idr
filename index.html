@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed Id irrami — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Mohamed Id irrami, a Full-Stack development student at YouCode (UM6P Safi). Clean, responsive web applications built with HTML, Tailwind CSS and JavaScript." />
+  <meta name="theme-color" content="#1D2625" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2625'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Georgia,serif' text-anchor='middle' fill='%23B8913A'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (Play CDN, v3) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#141B1A',
+            pine: '#1D2625',
+            slateteal: '#3A5154',
+            copper: '#B7673C',
+            gold: '#B8913A',
+            'gold-soft': '#D9B866',
+            silver: '#B9B0B2',
+            coolslate: '#929AA2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body class="bg-ink font-sans text-silver antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+      <a href="#home" data-nav-link="home" class="flex items-center gap-3" aria-label="Mohamed Id irrami, home">
+        <span class="logo-mark">M</span>
+        <span class="hidden font-serif text-xl tracking-wide text-white sm:block">Mohamed <span class="text-gold">Id irrami</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-10 md:flex" aria-label="Main navigation">
+        <a href="#home" data-nav-link="home" class="nav-link">Home</a>
+        <a href="#about" data-nav-link="about" class="nav-link">About</a>
+        <a href="#projects" data-nav-link="projects" class="nav-link">Projects</a>
+        <a href="#contact" data-nav-link="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="files/CV_Mohamed_Id-irrami_en.pdf" download class="btn-ghost hidden md:inline-flex">Download CV</a>
+        <button id="menu-toggle" class="menu-toggle md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden" aria-hidden="true">
+      <nav class="flex flex-col gap-2 px-6 pb-10 pt-24" aria-label="Mobile navigation">
+        <a href="#home" data-nav-link="home" class="mobile-link"><span>01</span>Home</a>
+        <a href="#about" data-nav-link="about" class="mobile-link"><span>02</span>About</a>
+        <a href="#projects" data-nav-link="projects" class="mobile-link"><span>03</span>Projects</a>
+        <a href="#contact" data-nav-link="contact" class="mobile-link"><span>04</span>Contact</a>
+        <a href="files/CV_Mohamed_Id-irrami_en.pdf" download class="btn-gold mt-8 self-start">Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ VIEWS ============ -->
+  <main id="main" tabindex="-1">
+
+    <!-- ---------- HOME ---------- -->
+    <section id="view-home" class="view" data-view="home" aria-label="Home">
+
+      <!-- Hero -->
+      <div class="hero relative overflow-hidden">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="mx-auto grid min-h-screen max-w-7xl items-end gap-8 px-6 pt-32 lg:grid-cols-12 lg:px-10">
+
+          <div class="relative z-10 pb-16 lg:col-span-7 lg:pb-28">
+            <p class="eyebrow hero-fade" style="--d: .1s">Full-Stack Developer in training</p>
+            <h1 class="hero-title mt-6 font-serif font-medium leading-[0.95] text-white">
+              <span class="line"><span style="--d: .15s">Hi,</span></span>
+              <span class="line"><span style="--d: .3s">I'm <em class="not-italic text-gold-soft">Mohamed</em></span></span>
+            </h1>
+            <div class="gold-line mt-8" aria-hidden="true"></div>
+            <p class="hero-fade mt-8 max-w-xl text-lg font-light leading-relaxed text-silver" style="--d: .7s">
+              I build clean, responsive and user-friendly web applications with HTML, Tailwind CSS and JavaScript.
+              Student at YouCode (UM6P Safi), now moving toward back-end with PHP and Laravel, and React.
+            </p>
+            <p class="hero-fade mt-5 inline-flex items-center gap-3 text-sm text-coolslate" style="--d: .85s">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to a 2-month internship, May 2027
+            </p>
+            <div class="hero-fade mt-10 flex flex-wrap items-center gap-4" style="--d: 1s">
+              <a href="#projects" class="btn-gold">Explore projects</a>
+              <a href="#contact" class="btn-ghost">Contact me</a>
+            </div>
+          </div>
+
+          <div class="hero-portrait relative z-10 flex justify-center lg:col-span-5 lg:justify-end">
+            <div class="portrait-frame">
+              <img src="images/profile.png" alt="Portrait of Mohamed Id irrami in a graduation gown" width="1200" height="1500" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About teaser -->
+      <section class="section" aria-labelledby="about-teaser-title">
+        <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:px-10">
+          <div class="lg:col-span-4" data-reveal>
+            <p class="eyebrow">About me</p>
+          </div>
+          <div class="lg:col-span-8" data-reveal>
+            <h2 id="about-teaser-title" class="section-title">Rigorous, self-driven and curious about how things work.</h2>
+            <p class="mt-8 max-w-3xl text-lg font-light leading-relaxed">
+              I'm a Full-Stack development student at YouCode (UM6P Safi). I have built several web applications,
+              including one connected to a REST API, and I use Git Flow in team projects. My interests go from
+              web development to full-stack, cybersecurity and exploring new technologies.
+            </p>
+            <a href="#about" class="link-arrow mt-8">More about me <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section section-alt" aria-labelledby="skills-title" id="skills">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <div class="max-w-3xl" data-reveal>
+            <p class="eyebrow">Skills</p>
+            <h2 id="skills-title" class="section-title mt-4">Working with a modern stack &amp; technologies</h2>
+          </div>
+
+          <div class="mt-14 grid gap-x-12 gap-y-14 md:grid-cols-2">
+
+            <div data-reveal>
+              <h3 class="skill-group-title">Front-end</h3>
+              <ul class="tech-grid">
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy" /><span>HTML5</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy" /><span>CSS3</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" /><span>Tailwind CSS</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy" /><span>JavaScript ES6+</span></li>
+              </ul>
+            </div>
+
+            <div data-reveal>
+              <h3 class="skill-group-title">Tools &amp; workflow</h3>
+              <ul class="tech-grid">
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy" /><span>Git &amp; Git Flow</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" loading="lazy" data-invert /><span>GitHub</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" /><span>Figma</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg" alt="" loading="lazy" /><span>Jira</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" loading="lazy" /><span>VS Code</span></li>
+              </ul>
+            </div>
+
+            <div data-reveal>
+              <h3 class="skill-group-title">JavaScript in practice</h3>
+              <ul class="chip-list">
+                <li>DOM &amp; events</li>
+                <li>ES modules</li>
+                <li>Fetch API</li>
+                <li>JSON</li>
+                <li>async / await</li>
+                <li>LocalStorage</li>
+                <li>SessionStorage</li>
+                <li>Responsive design</li>
+              </ul>
+            </div>
+
+            <div data-reveal>
+              <h3 class="skill-group-title">Currently learning <span class="text-gold">2026–2027</span></h3>
+              <ul class="tech-grid">
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" loading="lazy" /><span>PHP 8</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" loading="lazy" /><span>Laravel</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy" /><span>MySQL</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" /><span>PostgreSQL</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy" /><span>Docker</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy" /><span>React.js</span></li>
+                <li class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt="" loading="lazy" /><span>Postman</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured projects -->
+      <section class="section" aria-labelledby="featured-title">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+            <div class="max-w-2xl">
+              <p class="eyebrow">Portfolio</p>
+              <h2 id="featured-title" class="section-title mt-4">Selected work</h2>
+            </div>
+            <a href="#projects" class="link-arrow">All projects <span aria-hidden="true">→</span></a>
+          </div>
+          <div id="featured-grid" class="project-grid mt-14"></div>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <section class="section section-alt quote-section" aria-label="Quote">
+        <div class="mx-auto max-w-5xl px-6 text-center lg:px-10" data-reveal>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="font-serif text-3xl font-medium italic leading-snug text-white md:text-5xl">
+            Clean code, clear interfaces, and details that make people stay.
+          </p>
+        </div>
+      </section>
+
+      <!-- Connect CTA -->
+      <section class="section" aria-labelledby="connect-title">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-10 px-6 lg:px-10" data-reveal>
+          <h2 id="connect-title" class="font-serif text-6xl font-medium leading-[0.95] text-white md:text-8xl">
+            Let's connect<br /><span class="text-gold-soft">there.</span>
+          </h2>
+          <a href="#contact" class="btn-gold">Contact methods</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- ABOUT ---------- -->
+    <section id="view-about" class="view" data-view="about" aria-label="About">
+      <div class="page-head">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <p class="eyebrow">About me</p>
+          <h1 class="page-title">Mohamed Id irrami</h1>
+          <div class="gold-line mt-8" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <section class="section pt-0">
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:px-10">
+          <div class="lg:col-span-7" data-reveal>
+            <p class="text-xl font-light leading-relaxed text-white">
+              Full-Stack development student at YouCode (UM6P Safi), looking for a 2-month internship.
+            </p>
+            <p class="mt-6 text-lg font-light leading-relaxed">
+              I have built several web applications with HTML5, Tailwind CSS and JavaScript, including one
+              connected to a REST API. Rigorous and self-driven, I use Git Flow in team projects and I am
+              moving toward back-end development (PHP, Laravel) and React.
+            </p>
+            <p class="mt-6 text-lg font-light leading-relaxed">
+              I'm interested in web development, full-stack development, cybersecurity and exploring new technologies.
+            </p>
+          </div>
+
+          <aside class="space-y-10 lg:col-span-5" data-reveal>
+            <div class="info-card">
+              <h2 class="skill-group-title">Education</h2>
+              <ul class="space-y-5">
+                <li>
+                  <p class="font-medium text-white">Full-Stack Developer Training</p>
+                  <p class="text-sm text-coolslate">YouCode, UM6P Safi · 2026 – Present</p>
+                </li>
+                <li>
+                  <p class="font-medium text-white">Baccalaureate in Physical Sciences</p>
+                  <p class="text-sm text-coolslate">Lycée Aoulouz · 2024 – 2025</p>
+                </li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h2 class="skill-group-title">Experience</h2>
+              <p class="font-medium text-white">SEPI Controller · Forasol Maroc</p>
+              <p class="text-sm text-coolslate">June 2026 – September 2026</p>
+              <p class="mt-3 text-sm leading-relaxed">
+                Monitored and controlled the injection parameter recording system (SEPI) in the field and supervised
+                the grout mixer, in a demanding environment that required rigor, procedure and teamwork.
+              </p>
+            </div>
+            <div class="info-card">
+              <h2 class="skill-group-title">Languages</h2>
+              <ul class="chip-list">
+                <li>Arabic · Native</li>
+                <li>French · Professional</li>
+                <li>English · Intermediate</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Coding journey -->
+      <section class="section section-alt" aria-labelledby="journey-title">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <div class="max-w-3xl" data-reveal>
+            <p class="eyebrow">Experience</p>
+            <h2 id="journey-title" class="section-title mt-4">Explore my <em class="text-gold-soft">coding</em> journey</h2>
+          </div>
+
+          <ol class="timeline mt-16">
+            <li data-reveal>
+              <span class="timeline-year">2026</span>
+              <h3>Joined the Full-Stack training at YouCode</h3>
+              <p>Started learning web development with HTML5, CSS3, Tailwind CSS and JavaScript at UM6P Safi.</p>
+            </li>
+            <li data-reveal>
+              <span class="timeline-year">Foundations</span>
+              <h3>Built interactive apps with vanilla JavaScript</h3>
+              <p>Mon Dex and the Emperor, Citizen, Slave card game: DOM, events, ES modules and LocalStorage.</p>
+            </li>
+            <li data-reveal>
+              <span class="timeline-year">APIs</span>
+              <h3>Connected applications to APIs</h3>
+              <p>Worked with the Fetch API, JSON and async/await on Mon Dex Connect, Mon Dex API Server and FloraDesk.</p>
+            </li>
+            <li data-reveal>
+              <span class="timeline-year">Teamwork</span>
+              <h3>Collaborated with Git Flow</h3>
+              <p>Team Git lead and product page developer on FakhArt, built from a Figma mockup.</p>
+            </li>
+            <li data-reveal>
+              <span class="timeline-year">2026 – 2027</span>
+              <h3>Moving toward back-end and React</h3>
+              <p>Learning SQL, PHP 8, PDO, OOP, MVC, Docker, Laravel, REST APIs, React.js and Postman.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section id="view-projects" class="view" data-view="projects" aria-label="Projects">
+      <div class="page-head">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <p class="eyebrow">Portfolio</p>
+          <h1 class="page-title">Explore my <em class="text-gold-soft">projects</em></h1>
+          <div class="gold-line mt-8" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <section class="section pt-0">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <div id="project-filters" class="filter-bar" role="group" aria-label="Filter projects by category"></div>
+          <div id="projects-grid" class="project-grid mt-12"></div>
+          <p id="projects-empty" class="mt-12 hidden text-center text-coolslate">No projects found in this category.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- PROJECT DETAILS (filled by main.js) ---------- -->
+    <section id="view-project" class="view" data-view="project" aria-label="Project details">
+      <div class="mx-auto max-w-7xl px-6 pb-24 pt-36 lg:px-10">
+        <a href="#projects" class="link-arrow"><span aria-hidden="true">←</span> All projects</a>
+        <div id="project-detail" class="mt-10"></div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section id="view-contact" class="view" data-view="contact" aria-label="Contact">
+      <div class="page-head">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+          <p class="eyebrow">Contact</p>
+          <h1 class="page-title">Let's connect <em class="text-gold-soft">there.</em></h1>
+          <div class="gold-line mt-8" aria-hidden="true"></div>
+          <p class="mt-8 max-w-2xl text-lg font-light leading-relaxed">
+            I'm looking for a 2-month internship. If you have an opportunity, a project or a question, reach out through any of the channels below.
+          </p>
+        </div>
+      </div>
+
+      <section class="section pt-0">
+        <div class="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:px-10">
+          <a href="mailto:mohamedidirrami@gmail.com" class="contact-card" data-reveal>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">mohamedidirrami@gmail.com</span>
+          </a>
+          <a href="tel:+212715805163" class="contact-card" data-reveal>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+212 715 805 163</span>
+          </a>
+          <a href="https://github.com/med00-co" target="_blank" rel="noopener noreferrer" class="contact-card" data-reveal>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/med00-co</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-id-irrami-500557334/" target="_blank" rel="noopener noreferrer" class="contact-card" data-reveal>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">Mohamed Id irrami</span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- NOT FOUND ---------- -->
+    <section id="view-notfound" class="view" data-view="notfound" aria-label="Page not found">
+      <div class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-6 text-center">
+        <p class="eyebrow">Error 404</p>
+        <h1 class="mt-6 font-serif text-6xl font-medium text-white md:text-8xl">Page not found</h1>
+        <p class="mt-6 text-lg font-light">The page you are looking for does not exist or has moved.</p>
+        <a href="#home" class="btn-gold mt-10">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-3 lg:px-10">
+      <div>
+        <a href="#home" class="font-serif text-3xl text-white">Mohamed <span class="text-gold">Id irrami</span></a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-coolslate">
+          Full-Stack development student at YouCode (UM6P Safi), building clean and responsive web applications.
+        </p>
+      </div>
+      <div>
+        <h2 class="footer-title">Quick links</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="#home" class="footer-link">Home</a></li>
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#projects" class="footer-link">Projects</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Social media</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="https://github.com/med00-co" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-id-irrami-500557334/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+          <li><a href="mailto:mohamedidirrami@gmail.com" class="footer-link">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Mohamed Id irrami. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
