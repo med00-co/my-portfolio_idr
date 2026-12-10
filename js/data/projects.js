@@ -25,11 +25,13 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/floradesk/floradesk-main.png",
-      secondary: "./images/screenshots/floradesk/floradesk-secondary.png"
+      secondary: "./images/screenshots/floradesk/floradesk-secondary.png",
+      third: "./images/screenshots/floradesk/floradesk-third.png",
+      fourth: "./images/screenshots/floradesk/floradesk-fourth.png"
     },
     links: {
       github: "https://github.com/med00-co/soutenance-croise-1_FloraDesk",
-      liveDemo: null
+      liveDemo: "https://med00-co.github.io/soutenance-croise-1_FloraDesk/"
     },
     status: "Completed",
     featured: true,
@@ -62,7 +64,8 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/mon-dex-api/mon-dex-api-main.png",
-      secondary: "./images/screenshots/mon-dex-api/mon-dex-api-secondary.png"
+      secondary: "./images/screenshots/mon-dex-api/mon-dex-api-secondary.png",
+      third: "./images/screenshots/mon-dex-api/mon-dex-api-third.png"
     },
     links: {
       github: "https://github.com/med00-co/sp3_brief-2_Dex-API-server",
@@ -95,7 +98,8 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/emperor-citizen-slave/emperor-citizen-slave-main.png",
-      secondary: "./images/screenshots/emperor-citizen-slave/emperor-citizen-slave-secondary.png"
+      secondary: "./images/screenshots/emperor-citizen-slave/emperor-citizen-slave-secondary.png",
+      third: "./images/screenshots/emperor-citizen-slave/emperor-citizen-slave-third.png"
     },
     links: {
       github: "https://github.com/med00-co/sp2-brief2-game_ECE",
@@ -131,7 +135,8 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/mon-dex-connect/mon-dex-connect-main.png",
-      secondary: "./images/screenshots/mon-dex-connect/mon-dex-connect-secondary.png"
+      secondary: "./images/screenshots/mon-dex-connect/mon-dex-connect-secondary.png",
+      third: "./images/screenshots/mon-dex-connect/mon-dex-connect-third.png"
     },
     links: {
       github: "https://github.com/med00-co/sprint-3_brief-1_Dex-Connect-",
@@ -162,7 +167,8 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/mon-dex/mon-dex-main.png",
-      secondary: "./images/screenshots/mon-dex/mon-dex-secondary.png"
+      secondary: "./images/screenshots/mon-dex/mon-dex-secondary.png",
+      third: "./images/screenshots/mon-dex/mon-dex-third.png"
     },
     links: {
       github: "https://github.com/med00-co/brief1-Dex_YuGiOh",
@@ -193,11 +199,12 @@ export const projects = [
     ],
     images: {
       main: "./images/screenshots/fakhart/fakhart-main.png",
-      secondary: "./images/screenshots/fakhart/fakhart-secondary.png"
+      secondary: "./images/screenshots/fakhart/fakhart-secondary.png",
+      third: "./images/screenshots/fakhart/fakhart-third.png"
     },
     links: {
       github: "https://github.com/med00-co/brief2-ecommerce",
-      liveDemo: null
+      liveDemo: "https://med00-co.github.io/brief2-ecommerce/"
     },
     status: "Completed",
     featured: false,
