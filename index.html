@@ -15,42 +15,148 @@
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2625'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Georgia,serif' text-anchor='middle' fill='%23B8913A'%3EM%3C/text%3E%3C/svg%3E" />
 
-  <!-- Fonts + CDN preconnect -->
+  <!-- Critical CSS: the opening screen must work before Tailwind and style.css are ready -->
+  <style>
+    html { background: #141B1A; }
+    body.is-loading { overflow: hidden; }
+
+    /* Keep page animations paused until the opening screen has left */
+    body.is-loading header *,
+    body.is-loading main *,
+    body.is-loading footer * { animation-play-state: paused !important; }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    #loader.is-done { pointer-events: none; }
+
+    .ld-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.3%;
+      transition: transform 1s cubic-bezier(.77, 0, .18, 1) .35s;
+    }
+    .ld-top {
+      top: 0;
+      background: linear-gradient(180deg, #141B1A, #1D2625);
+      border-bottom: 1px solid rgba(184, 145, 58, .45);
+    }
+    .ld-bottom {
+      bottom: 0;
+      background: linear-gradient(0deg, #141B1A, #1D2625);
+      border-top: 1px solid rgba(184, 145, 58, .45);
+    }
+    #loader.is-done .ld-top { transform: translateY(-101%); }
+    #loader.is-done .ld-bottom { transform: translateY(101%); }
+
+    .ld-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1.5rem;
+      text-align: center;
+      transition: opacity .45s ease, transform .6s ease;
+    }
+    #loader.is-done .ld-center { opacity: 0; transform: scale(.92); }
+
+    .ld-mark { width: 84px; height: 84px; }
+    .ld-frame {
+      fill: none;
+      stroke: #B8913A;
+      stroke-width: 2;
+      stroke-dasharray: 270;
+      stroke-dashoffset: 270;
+      animation: ld-draw 1.2s ease forwards;
+    }
+    .ld-mark text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 44px;
+      font-weight: 600;
+      fill: #D9B866;
+      opacity: 0;
+      animation: ld-fade .7s ease .5s forwards;
+    }
+    .ld-name {
+      margin: 1.5rem 0 0;
+      font-size: 1.7rem;
+      letter-spacing: .04em;
+      color: #FFFFFF;
+      opacity: 0;
+      animation: ld-fade .7s ease .6s forwards;
+    }
+    .ld-role {
+      margin: .6rem 0 0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: .72rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: #929AA2;
+      opacity: 0;
+      animation: ld-fade .7s ease .85s forwards;
+    }
+    .ld-bar {
+      width: 170px;
+      height: 1px;
+      margin-top: 2rem;
+      overflow: hidden;
+      background: rgba(185, 176, 178, .2);
+    }
+    .ld-bar span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #D9B866, transparent);
+      animation: ld-slide 1.4s ease-in-out infinite;
+    }
+
+    @keyframes ld-draw { to { stroke-dashoffset: 0; } }
+    @keyframes ld-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes ld-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #loader * { animation-duration: .01ms !important; animation-delay: 0s !important; }
+      .ld-panel { transition-duration: .01ms !important; transition-delay: 0s !important; }
+    }
+  </style>
+  <noscript><style>#loader { display: none !important; } body.is-loading { overflow: auto; }</style></noscript>
+
+  <!-- Fonts (loaded without blocking the first paint) + CDN preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (Play CDN, v3) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#141B1A',
-            pine: '#1D2625',
-            slateteal: '#3A5154',
-            copper: '#B7673C',
-            gold: '#B8913A',
-            'gold-soft': '#D9B866',
-            silver: '#B9B0B2',
-            coolslate: '#929AA2'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" /></noscript>
 
   <link rel="stylesheet" href="style.css" />
   <script type="module" src="js/main.js"></script>
 </head>
 
-<body class="bg-ink font-sans text-silver antialiased">
+<body class="is-loading bg-ink font-sans text-silver antialiased">
+
+  <!-- ============ OPENING SCREEN ============ -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="ld-panel ld-top"></div>
+    <div class="ld-panel ld-bottom"></div>
+    <div class="ld-center">
+      <svg class="ld-mark" viewBox="0 0 80 80" aria-hidden="true">
+        <rect class="ld-frame" x="4" y="4" width="72" height="72" rx="16" />
+        <text x="40" y="54" text-anchor="middle">M</text>
+      </svg>
+      <p class="ld-name">Mohamed Id irrami</p>
+      <p class="ld-role">Full-Stack Developer</p>
+      <div class="ld-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
   <a href="#main" class="skip-link">Skip to content</a>
 
   <noscript>
@@ -561,5 +667,63 @@
       <p>© <span id="year">2026</span> Mohamed Id irrami. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- ============ TAILWIND (end of body so it never blocks the opening screen) ============ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#141B1A',
+            pine: '#1D2625',
+            slateteal: '#3A5154',
+            copper: '#B7673C',
+            gold: '#B8913A',
+            'gold-soft': '#D9B866',
+            silver: '#B9B0B2',
+            coolslate: '#929AA2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ============ OPENING SCREEN LOGIC ============ -->
+  <script>
+    (function () {
+      var loader = document.getElementById('loader');
+      if (!loader) return;
+
+      var MIN_TIME = 1400;      // the opening screen stays at least this long (ms, from page start)
+      var MAX_TIME = 8000;      // safety: never block the site longer than this
+      var finished = false;
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+
+        var wait = Math.max(0, MIN_TIME - performance.now());
+        setTimeout(function () {
+          loader.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+          setTimeout(function () { loader.remove(); }, 1800);
+        }, wait);
+      }
+
+      var pageLoaded = new Promise(function (resolve) {
+        if (document.readyState === 'complete') resolve();
+        else window.addEventListener('load', resolve);
+      });
+      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+
+      Promise.all([pageLoaded, fontsReady]).then(finish);
+      setTimeout(finish, MAX_TIME);
+    })();
+  </script>
 </body>
 </html>
