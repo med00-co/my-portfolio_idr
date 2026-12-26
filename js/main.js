@@ -200,6 +200,7 @@ function projectCardHTML(project, index) {
     <a class="project-card" href="#project/${encodeURIComponent(project.id)}" data-reveal style="--i:${index % 4}" aria-label="View project: ${esc(title)}">
       <div class="project-card-media">${image}</div>
       <div class="project-card-body">
+        <p class="project-meta">${[project.year, project.role, project.status].filter(Boolean).map(esc).join(" / ")}</p>
         <div class="project-card-head">
           <h3 class="project-card-title">${esc(title)}</h3>
           ${project.category ? `<span class="project-card-category">${esc(project.category)}</span>` : ''}
@@ -298,7 +299,7 @@ function extraShotsHTML(project, title) {
       (shot, index) => `
         <div class="group col-span-12 aspect-[16/10] overflow-hidden rounded-2xl border border-silver/15 bg-pine ${layouts[index]}"
              data-reveal style="--i:${index + 2}">
-          ${mediaHTML(shot.src, title, shot.label, 'h-full w-full object-cover object-top transition duration-1000 group-hover:scale-105')}
+          <img src="${esc(shot.src)}" alt="${esc(shot.label)}" class="h-full w-full object-cover object-top" onerror="this.parentElement.remove()" />
         </div>`
     )
     .join('');

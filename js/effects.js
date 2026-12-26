@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
-  const label = () => { button.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  const label = () => { button.textContent = root.dataset.theme === 'dark' ? '日' : '月'; };
   button.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}

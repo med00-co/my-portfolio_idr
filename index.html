@@ -199,7 +199,7 @@
   <header id="site-header" class="fixed inset-x-0 top-0 z-50">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
       <a href="#home" data-nav-link="home" class="flex items-center gap-3" aria-label="Mohamed Id irrami, home">
-        <span class="logo-mark">M</span>
+        <img class="logo-photo" src="images/profile.png" alt="" />
         <span class="hidden font-serif text-xl tracking-wide text-white sm:block">Mohamed <span class="text-gold">Id irrami</span></span>
       </a>
 
@@ -211,8 +211,8 @@
       </nav>
 
       <div class="flex items-center gap-4">
-        <a href="files/CV_Mohamed_Id-irrami_en.pdf" download class="btn-ghost hidden md:inline-flex">Download CV</a>
-        <button type="button" id="theme-toggle" class="theme-toggle">Dark</button>
+        <a href="files/CV_Mohamed_Id-irrami_en.pdf" download data-seal="書" class="seal-btn alt small hidden md:inline-flex">My CV</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme">月</button>
         <button id="menu-toggle" class="menu-toggle md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
@@ -245,15 +245,15 @@
           <p>Welcome<br />to my</p>
           <h1 class="wave" data-depth="28" aria-label="Portfolio"><span aria-hidden="true">PORTFOLIO</span><span class="outline" aria-hidden="true">PORTFOLIO</span></h1>
           <div class="scene-names"><span>Mohamed Id irrami</span><span>Full-Stack Developer</span></div>
-          <p class="scene-intro">I build web apps with JavaScript and Tailwind, and I'm now learning PHP, MySQL and Docker. Open to a 2-month internship, May 2027.</p>
-          <div class="flex flex-wrap justify-center gap-3"><a href="#projects" class="btn-gold">Explore projects</a><a href="#contact" class="btn-ghost">Contact me</a></div>
+          <p class="scene-intro">I'm a full-stack student at YouCode, Safi. I build responsive web apps, and I'm learning PHP and Laravel next. Available May 2027 for a 2-month internship.</p>
+          <div class="flex flex-wrap justify-center gap-3"><a href="#projects" class="seal-btn" data-seal="作">See what I built</a><a href="#contact" class="seal-btn alt" data-seal="縁">Let's work together</a></div>
         </div>
         <div class="fan" data-depth="14">
-        <a class="fan-card" style="--n:-2" href="#project/mon-dex"><img src="images/screenshots/mon-dex/mon-dex-main.png" alt="Mon Dex" /></a>
-        <a class="fan-card" style="--n:-1" href="#project/emperor-citizen-slave"><img src="images/screenshots/emperor-citizen-slave/emperor-citizen-slave-main.png" alt="Emperor, Citizen, Slave" /></a>
-        <a class="fan-card" style="--n:0" href="#about"><img src="images/profile.png" alt="Mohamed Id irrami" /></a>
-        <a class="fan-card" style="--n:1" href="#project/floradesk"><img src="images/screenshots/floradesk/floradesk-main.png" alt="FloraDesk" /></a>
-        <a class="fan-card" style="--n:2" href="#project/mon-dex-api"><img src="images/screenshots/mon-dex-api/mon-dex-api-main.png" alt="Mon Dex API Server" /></a>
+          <figure class="fan-card" style="--n:-2" tabindex="0"><img src="images/me/me-devfest.jpg" alt="Mohamed at DevFest" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
+          <figure class="fan-card" style="--n:-1" tabindex="0"><img src="images/me/me-youcode.jpg" alt="Mohamed at YouCode" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
+          <figure class="fan-card" style="--n:0" tabindex="0"><img src="images/profile.png" alt="Mohamed Id irrami" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
+          <figure class="fan-card" style="--n:1" tabindex="0"><img src="images/me/me-yousec.jpg" alt="Mohamed with the YouSec club" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
+          <figure class="fan-card" style="--n:2" tabindex="0"><img src="images/me/me-event.jpg" alt="Mohamed at an event" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
         </div>
         <img class="layer layer-front" data-depth="34" src="images/scene/hero-front.png" alt="" onerror="this.remove()" />
       </div>
@@ -265,7 +265,7 @@
             <p class="eyebrow">About me</p>
           </div>
           <div class="lg:col-span-8" data-reveal>
-            <h2 id="about-teaser-title" class="section-title">Rigorous, self-driven and curious about how things work.</h2>
+            <h2 id="about-teaser-title" class="section-title">I learn by building, then I fix what I built.</h2>
             <p class="mt-8 max-w-3xl text-lg font-light leading-relaxed">
               I'm a Full-Stack development student at YouCode (UM6P Safi). I have built several web applications,
               including one connected to a REST API, and I use Git Flow in team projects. My interests go from
@@ -352,20 +352,16 @@
       </section>
 
       <!-- Quote -->
-      <section class="section section-alt quote-section" aria-label="Quote">
-        <div class="mx-auto max-w-5xl px-6 text-center lg:px-10" data-reveal>
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <p class="font-serif text-3xl font-medium italic leading-snug text-white md:text-5xl">
-            Clean code, clear interfaces, and details that make people stay.
-          </p>
-        </div>
+      <section class="motto" aria-label="Motto" data-reveal>
+        <p lang="ar" dir="rtl">«أين العظمة في القيام بما قام به الآخرون قبلك؟»</p>
+        <p>So I don't stop at copying a tutorial. I change it, break it and make it mine.</p>
       </section>
 
       <!-- Connect CTA -->
       <section class="section" aria-labelledby="connect-title">
         <div class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-10 px-6 lg:px-10" data-reveal>
           <h2 id="connect-title" class="font-serif text-6xl font-medium leading-[0.95] text-white md:text-8xl">
-            Let's connect<br /><span class="text-gold-soft">there.</span>
+            Have a project<br />or an internship?
           </h2>
           <a href="#contact" class="btn-gold">Contact methods</a>
         </div>
@@ -401,95 +397,16 @@
       </div>
 
       <section class="section pt-0">
-        <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:px-10">
-          <div class="lg:col-span-7" data-reveal>
-            <p class="text-xl font-light leading-relaxed text-white">
-              Full-Stack development student at YouCode (UM6P Safi), looking for a 2-month internship.
-            </p>
-            <p class="mt-6 text-lg font-light leading-relaxed">
-              I have built several web applications with HTML5, Tailwind CSS and JavaScript, including one
-              connected to a REST API. Rigorous and self-driven, I use Git Flow in team projects and I am
-              moving toward back-end development (PHP, Laravel) and React.
-            </p>
-            <p class="mt-6 text-lg font-light leading-relaxed">
-              I'm interested in web development, full-stack development, cybersecurity and exploring new technologies.
-            </p>
-            <div class="mt-10 flex flex-wrap gap-4">
-              <a href="files/CV_Mohamed_Id-irrami_en.pdf" download class="btn-gold">Download CV</a>
-              <a href="#contact" class="btn-ghost">Contact me</a>
-            </div>
-          </div>
-
-          <aside class="space-y-10 lg:col-span-5" data-reveal>
-            <div class="info-card">
-              <h2 class="skill-group-title">Education</h2>
-              <ul class="space-y-5">
-                <li>
-                  <p class="font-medium text-white">Full-Stack Developer Training</p>
-                  <p class="text-sm text-coolslate">YouCode, UM6P Safi · 2026 – Present</p>
-                </li>
-                <li>
-                  <p class="font-medium text-white">Baccalaureate in Physical Sciences</p>
-                  <p class="text-sm text-coolslate">Lycée Aoulouz · 2024 – 2025</p>
-                </li>
-              </ul>
-            </div>
-            <div class="info-card">
-              <h2 class="skill-group-title">Experience</h2>
-              <p class="font-medium text-white">SEPI Controller · Forasol Maroc</p>
-              <p class="text-sm text-coolslate">June 2026 – September 2026</p>
-              <p class="mt-3 text-sm leading-relaxed">
-                Monitored and controlled the injection parameter recording system (SEPI) in the field and supervised
-                the grout mixer, in a demanding environment that required rigor, procedure and teamwork.
-              </p>
-            </div>
-            <div class="info-card">
-              <h2 class="skill-group-title">Languages</h2>
-              <ul class="chip-list">
-                <li>Arabic · Native</li>
-                <li>French · Professional</li>
-                <li>English · Intermediate</li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Coding journey -->
-      <section class="section section-alt" aria-labelledby="journey-title">
-        <div class="mx-auto max-w-7xl px-6 lg:px-10">
-          <div class="max-w-3xl" data-reveal>
-            <p class="eyebrow">Experience</p>
-            <h2 id="journey-title" class="section-title mt-4">Explore my <em class="text-gold-soft">coding</em> journey</h2>
-          </div>
-
-          <ol class="timeline mt-16">
-            <li data-reveal>
-              <span class="timeline-year">2026</span>
-              <h3>Joined the Full-Stack training at YouCode</h3>
-              <p>Started learning web development with HTML5, CSS3, Tailwind CSS and JavaScript at UM6P Safi.</p>
-            </li>
-            <li data-reveal>
-              <span class="timeline-year">Foundations</span>
-              <h3>Built interactive apps with vanilla JavaScript</h3>
-              <p>Mon Dex and the Emperor, Citizen, Slave card game: DOM, events, ES modules and LocalStorage.</p>
-            </li>
-            <li data-reveal>
-              <span class="timeline-year">APIs</span>
-              <h3>Connected applications to APIs</h3>
-              <p>Worked with the Fetch API, JSON and async/await on Mon Dex Connect, Mon Dex API Server and FloraDesk.</p>
-            </li>
-            <li data-reveal>
-              <span class="timeline-year">Teamwork</span>
-              <h3>Collaborated with Git Flow</h3>
-              <p>Team Git lead and product page developer on FakhArt, built from a Figma mockup.</p>
-            </li>
-            <li data-reveal>
-              <span class="timeline-year">2026 – 2027</span>
-              <h3>Moving toward back-end and React</h3>
-              <p>Learning SQL, PHP 8, PDO, OOP, MVC, Docker, Laravel, REST APIs, React.js and Postman.</p>
-            </li>
-          </ol>
+        <div class="journey">
+        <p data-reveal>I'm Mohamed, a full-stack development student. I build responsive web apps with HTML, Tailwind CSS and JavaScript, work with REST APIs and MySQL, and use Git and GitHub in team projects. I also care about cybersecurity and I'm a member of the YouSec club.</p>
+        <h2 class="section-title">My path so far</h2>
+        <ol>
+          <li data-reveal><time>2024 – 2025</time><h3>Baccalaureate in Physical Sciences</h3><p>Lycée Aoulouz.</p></li>
+          <li data-reveal><time>June – September 2026</time><h3>SEPI Controller, Forasol Maroc</h3><p>Monitored flow and pressure graphs and recorded injection data. It taught me rigor, teamwork and respect for procedures.</p></li>
+          <li data-reveal><time>2026 – today</time><h3>Full-Stack training, YouCode (UM6P Safi)</h3><p>Team store (FakhArt, Git lead), inventory and weather app (FloraDesk), an API-based dex, and a 7-table MySQL database running in Docker.</p></li>
+          <li data-reveal><time>Next: May 2027</time><h3>A 2-month internship</h3><p>Custom or WordPress web development.</p></li>
+        </ol>
+        <div class="flex flex-wrap gap-3"><a class="seal-btn" data-seal="書" href="files/CV_Mohamed_Id-irrami_en.pdf" download>Get my CV</a><a class="seal-btn alt" data-seal="縁" href="#contact">Say hello</a></div>
         </div>
       </section>
     </section>
