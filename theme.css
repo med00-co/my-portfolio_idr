@@ -1,6 +1,6 @@
 /* Light is the default; dark is opt-in with the button */
-:root{--c-bg:220 220 220;--c-surface:238 238 238;--c-soft:200 200 200;--c-fg:17 17 17;--c-text:45 45 45;--c-muted:85 85 85;--c-red:221 75 57}
-:root[data-theme="dark"]{--c-bg:24 24 26;--c-surface:36 36 39;--c-soft:62 62 66;--c-fg:245 245 245;--c-text:210 210 210;--c-muted:160 160 165;--c-red:239 96 78}
+:root{--c-bg:220 220 220;--c-surface:238 238 238;--c-soft:200 200 200;--c-fg:17 17 17;--c-text:45 45 45;--c-muted:85 85 85;--c-red:168 47 32}
+:root[data-theme="dark"]{--c-bg:24 24 26;--c-surface:36 36 39;--c-soft:62 62 66;--c-fg:245 245 245;--c-text:210 210 210;--c-muted:160 160 165;--c-red:255 133 112}
 :root{--ink:rgb(var(--c-bg));--pine:rgb(var(--c-surface));--slateteal:rgb(var(--c-soft));--copper:rgb(var(--c-red));--gold:rgb(var(--c-red));--gold-soft:rgb(var(--c-red));--silver:rgb(var(--c-text));--coolslate:rgb(var(--c-muted));--gold-metal:linear-gradient(rgb(var(--c-red)),rgb(var(--c-red)));--line-soft:rgb(var(--c-fg)/.14);--card-bg:rgb(var(--c-surface))}
 html,body{background:var(--ink);color:var(--silver)}
 .hero-glow{display:none}
@@ -38,14 +38,34 @@ html,body{background:var(--ink);color:var(--silver)}
 .fan-card img{width:100%;height:100%;object-fit:cover;border-radius:13px}
 .fan-card:hover,.fan-card:focus-visible{translate:0 -28px;scale:1.07;z-index:5}
 
-/* Project cards as playing cards */
-.project-card{background:var(--pine);border:8px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 30px rgb(0 0 0/.18);rotate:-2deg;
-  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:rotate .3s,transform .15s,box-shadow .3s}
-.project-card:nth-child(even){rotate:2deg}
-.project-card:nth-child(3n){background:#111;--c-fg:245 245 245;--c-text:210 210 210;--c-muted:160 160 165}
-.project-card:nth-child(3n+2){background:#dd4b39;--c-fg:255 255 255;--c-text:255 255 255;--c-muted:255 255 255;--c-red:255 255 255;--silver:#fff;--coolslate:#fff;--gold-soft:#fff}
-.project-card:hover{rotate:0deg;box-shadow:0 30px 45px rgb(0 0 0/.3)}
-.project-card-media{aspect-ratio:4/3;overflow:hidden}
-.project-card-media img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* Projects: wide rows, one surface colour so text stays readable in both themes */
+#projects-grid,#featured-grid{display:grid;grid-template-columns:1fr;gap:2.5rem}
+.project-card{display:grid;background:var(--pine);border:1.5px solid rgb(var(--c-fg));border-radius:20px;overflow:hidden;box-shadow:10px 10px 0 rgb(var(--c-red));transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+@media(min-width:800px){.project-card{grid-template-columns:1.2fr 1fr}.project-card:nth-child(even) .project-card-media{order:2}}
+.project-card-media{aspect-ratio:16/10;overflow:hidden}.project-card-media img{width:100%;height:100%;object-fit:cover;object-position:top}
+.project-card-body{align-self:center;padding:1.75rem}.project-meta{color:rgb(var(--c-red));font-size:.8rem;margin-bottom:.5rem}
+.project-card-desc,.project-card .tag{color:rgb(var(--c-text))}
+
+/* Seal buttons (hanko) */
+.seal-btn{display:inline-flex;align-items:center;gap:.7rem;padding:.45rem 1.2rem .45rem .45rem;border:2px solid rgb(var(--c-fg));border-radius:6px 16px 6px 16px;background:var(--pine);color:rgb(var(--c-fg));font:500 .85rem Unbounded,sans-serif;box-shadow:4px 4px 0 rgb(var(--c-fg));transition:translate .2s,box-shadow .2s}
+.seal-btn::before{content:attr(data-seal);display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:5px;background:#a82f20;color:#fff;font:700 1.15rem serif;rotate:-6deg;transition:rotate .2s}
+.seal-btn:hover{translate:2px 2px;box-shadow:1px 1px 0 rgb(var(--c-fg))}.seal-btn:hover::before{rotate:6deg}
+.seal-btn.small{font-size:.75rem;box-shadow:2px 2px 0 rgb(var(--c-fg))}
+.theme-toggle{width:2.6rem;height:2.6rem;padding:0;border:2px solid #fff;outline:2px solid #a82f20;border-radius:50%;background:#a82f20;color:#fff;font:700 1.2rem serif}
+.logo-photo{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgb(var(--c-red))}
+
+.red-block{opacity:.25}
+.fan{z-index:5}
+.fan-card:hover,.fan-card:focus-visible{translate:0 -90px;scale:1.18;rotate:0deg;z-index:6}
+.motto{max-width:46rem;margin:5rem auto;padding:0 1.5rem;text-align:center}
+.motto p:first-child{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;color:rgb(var(--c-fg));margin-bottom:1rem}
+
+/* Journey timeline */
+.journey{max-width:46rem;margin:auto;padding:0 1.5rem;display:grid;gap:2rem;font-size:1.05rem;line-height:1.7}
+.journey ol{border-left:2px solid rgb(var(--c-red));display:grid;gap:2rem}
+.journey li{position:relative;padding-left:1.5rem}
+.journey li::before{content:"";position:absolute;left:-8px;top:.4rem;width:14px;height:14px;background:rgb(var(--c-red));rotate:45deg}
+.journey time{font-size:.85rem;color:rgb(var(--c-muted))}
+.journey h3{font-weight:700;color:rgb(var(--c-fg))}
 
 @media (prefers-reduced-motion:reduce){.wave span{animation:none}.scene [data-depth],.project-card{translate:none;transform:none;transition:none}}
