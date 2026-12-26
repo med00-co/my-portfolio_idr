@@ -5,7 +5,7 @@
 **Full-Stack development student at YouCode (UM6P Safi)**
 building clean, responsive and user-friendly web applications.
 
-[**🔗 Live demo**](https://med00-co.github.io/YOUR-REPO-NAME/) ·
+[**🔗 Live demo**](https://med00-co.github.io/my-portfolio_idr/) ·
 [GitHub](https://github.com/med00-co) ·
 [LinkedIn](https://www.linkedin.com/in/mohamed-id-irrami-500557334/)
 
