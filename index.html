@@ -6,7 +6,7 @@
   <title>Mohamed Id irrami — Full-Stack Developer</title>
   <meta name="description" content="Portfolio of Mohamed Id irrami, a Full-Stack development student at YouCode (UM6P Safi). Clean, responsive web applications built with HTML, Tailwind CSS and JavaScript." />
   <meta name="author" content="Mohamed Id irrami" />
-  <meta name="theme-color" content="#1D2625" />
+  <meta name="theme-color" content="#DCDCDC" />
 
   <!-- Open Graph (link previews on LinkedIn, WhatsApp...) -->
   <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@
 
   <!-- Critical CSS: the opening screen must work before Tailwind and style.css are ready -->
   <style>
-    html { background: #141B1A; }
+    html { background: #DCDCDC; }
     body.is-loading { overflow: hidden; }
 
     /* Keep page animations paused until the opening screen has left */
@@ -44,13 +44,13 @@
     }
     .ld-top {
       top: 0;
-      background: linear-gradient(180deg, #141B1A, #1D2625);
-      border-bottom: 1px solid rgba(184, 145, 58, .45);
+      background: linear-gradient(180deg, #DCDCDC, #E6E6E6);
+      border-bottom: 1px solid rgba(221, 75, 57, .45);
     }
     .ld-bottom {
       bottom: 0;
-      background: linear-gradient(0deg, #141B1A, #1D2625);
-      border-top: 1px solid rgba(184, 145, 58, .45);
+      background: linear-gradient(0deg, #DCDCDC, #E6E6E6);
+      border-top: 1px solid rgba(221, 75, 57, .45);
     }
     #loader.is-done .ld-top { transform: translateY(-101%); }
     #loader.is-done .ld-bottom { transform: translateY(101%); }
@@ -70,7 +70,7 @@
     .ld-mark { width: 84px; height: 84px; }
     .ld-frame {
       fill: none;
-      stroke: #B8913A;
+      stroke: #DD4B39;
       stroke-width: 2;
       stroke-dasharray: 270;
       stroke-dashoffset: 270;
@@ -80,7 +80,7 @@
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 44px;
       font-weight: 600;
-      fill: #D9B866;
+      fill: #111111;
       opacity: 0;
       animation: ld-fade .7s ease .5s forwards;
     }
@@ -98,7 +98,7 @@
       font-size: .72rem;
       letter-spacing: .3em;
       text-transform: uppercase;
-      color: #929AA2;
+      color: #555555;
       opacity: 0;
       animation: ld-fade .7s ease .85s forwards;
     }
@@ -113,7 +113,7 @@
       display: block;
       width: 40%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, #D9B866, transparent);
+      background: linear-gradient(90deg, transparent, #111111, transparent);
       animation: ld-slide 1.4s ease-in-out infinite;
     }
 
@@ -138,6 +138,9 @@
 
   <link rel="stylesheet" href="style.css" />
   <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap" />
+  <link rel="stylesheet" href="theme.css" />
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 
 <body class="is-loading bg-ink font-sans text-silver antialiased">
@@ -209,6 +212,7 @@
 
       <div class="flex items-center gap-4">
         <a href="files/CV_Mohamed_Id-irrami_en.pdf" download class="btn-ghost hidden md:inline-flex">Download CV</a>
+        <button type="button" id="theme-toggle" class="theme-toggle">Dark</button>
         <button id="menu-toggle" class="menu-toggle md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
@@ -234,53 +238,24 @@
     <section id="view-home" class="view" data-view="home" aria-label="Home">
 
       <!-- Hero -->
-      <div class="hero relative overflow-hidden">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="mx-auto grid min-h-screen max-w-7xl items-start gap-8 px-6 pt-32 lg:grid-cols-12 lg:px-10">
-
-          <div class="relative z-10 pb-16 lg:col-span-7 lg:pb-28">
-            <p class="eyebrow hero-fade" style="--d: .1s">Full-Stack Developer in training</p>
-            <h1 class="hero-title mt-6 font-serif font-medium leading-[0.95] text-white">
-              <span class="line"><span style="--d: .15s">Hi,</span></span>
-              <span class="line"><span style="--d: .3s">I'm <em class="not-italic text-gold-soft">Mohamed</em></span></span>
-            </h1>
-            <div class="gold-line mt-8" aria-hidden="true"></div>
-            <p class="hero-fade mt-8 max-w-xl text-lg font-light leading-relaxed text-silver" style="--d: .7s">
-              I build clean, responsive and user-friendly web applications with HTML, Tailwind CSS and JavaScript.
-              Student at YouCode (UM6P Safi), now moving toward back-end with PHP and Laravel, and React.
-            </p>
-            <p class="hero-fade mt-5 inline-flex items-center gap-3 text-sm text-coolslate" style="--d: .85s">
-              <span class="status-dot" aria-hidden="true"></span>
-              Open to a 2-month internship, May 2027
-            </p>
-            <div class="hero-fade mt-10 flex flex-wrap items-center gap-4" style="--d: 1s">
-              <a href="#projects" class="btn-gold">Explore projects</a>
-              <a href="#contact" class="btn-ghost">Contact me</a>
-            </div>
-
-            <!-- Social icons -->
-            <div class="hero-fade mt-10 flex items-center gap-3" style="--d: 1.15s">
-              <a href="https://github.com/med00-co" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
-                 class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-silver/25 text-silver transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-soft">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-github" /></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/mohamed-id-irrami-500557334/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
-                 class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-silver/25 text-silver transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-soft">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-linkedin" /></svg>
-              </a>
-              <a href="mailto:mohamedidirrami@gmail.com" aria-label="Send an email"
-                 class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-silver/25 text-silver transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-soft">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-mail" /></svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-portrait relative z-10 flex justify-center lg:col-span-5 lg:mt-10 lg:justify-end">
-            <div class="portrait-frame">
-              <img src="images/profile.png" alt="Portrait of Mohamed Id irrami in a graduation gown" width="1200" height="1500" fetchpriority="high" />
-            </div>
-          </div>
+      <div class="hero scene">
+        <img class="layer layer-back" data-depth="10" src="images/scene/hero-back.png" alt="" onerror="this.remove()" />
+        <div class="red-block" data-depth="18" aria-hidden="true"></div>
+        <div class="scene-head">
+          <p>Welcome<br />to my</p>
+          <h1 class="wave" data-depth="28" aria-label="Portfolio"><span aria-hidden="true">PORTFOLIO</span><span class="outline" aria-hidden="true">PORTFOLIO</span></h1>
+          <div class="scene-names"><span>Mohamed Id irrami</span><span>Full-Stack Developer</span></div>
+          <p class="scene-intro">I build web apps with JavaScript and Tailwind, and I'm now learning PHP, MySQL and Docker. Open to a 2-month internship, May 2027.</p>
+          <div class="flex flex-wrap justify-center gap-3"><a href="#projects" class="btn-gold">Explore projects</a><a href="#contact" class="btn-ghost">Contact me</a></div>
         </div>
+        <div class="fan" data-depth="14">
+        <a class="fan-card" style="--n:-2" href="#project/mon-dex"><img src="images/screenshots/mon-dex/mon-dex-main.png" alt="Mon Dex" /></a>
+        <a class="fan-card" style="--n:-1" href="#project/emperor-citizen-slave"><img src="images/screenshots/emperor-citizen-slave/emperor-citizen-slave-main.png" alt="Emperor, Citizen, Slave" /></a>
+        <a class="fan-card" style="--n:0" href="#about"><img src="images/profile.png" alt="Mohamed Id irrami" /></a>
+        <a class="fan-card" style="--n:1" href="#project/floradesk"><img src="images/screenshots/floradesk/floradesk-main.png" alt="FloraDesk" /></a>
+        <a class="fan-card" style="--n:2" href="#project/mon-dex-api"><img src="images/screenshots/mon-dex-api/mon-dex-api-main.png" alt="Mon Dex API Server" /></a>
+        </div>
+        <img class="layer layer-front" data-depth="34" src="images/scene/hero-front.png" alt="" onerror="this.remove()" />
       </div>
 
       <!-- About teaser -->
@@ -675,17 +650,18 @@
       theme: {
         extend: {
           colors: {
-            ink: '#141B1A',
-            pine: '#1D2625',
-            slateteal: '#3A5154',
-            copper: '#B7673C',
-            gold: '#B8913A',
-            'gold-soft': '#D9B866',
-            silver: '#B9B0B2',
-            coolslate: '#929AA2'
+            white: 'rgb(var(--c-fg) / <alpha-value>)',
+            ink: 'rgb(var(--c-bg) / <alpha-value>)',
+            pine: 'rgb(var(--c-surface) / <alpha-value>)',
+            slateteal: 'rgb(var(--c-soft) / <alpha-value>)',
+            copper: 'rgb(var(--c-red) / <alpha-value>)',
+            gold: 'rgb(var(--c-red) / <alpha-value>)',
+            'gold-soft': 'rgb(var(--c-red) / <alpha-value>)',
+            silver: 'rgb(var(--c-text) / <alpha-value>)',
+            coolslate: 'rgb(var(--c-muted) / <alpha-value>)'
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['Unbounded', 'system-ui', 'sans-serif'],
             sans: ['Inter', 'system-ui', 'sans-serif']
           }
         }
@@ -725,5 +701,6 @@
       setTimeout(finish, MAX_TIME);
     })();
   </script>
+  <script src="js/effects.js"></script>
 </body>
 </html>

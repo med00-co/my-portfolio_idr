@@ -1,0 +1,51 @@
+/* Light is the default; dark is opt-in with the button */
+:root{--c-bg:220 220 220;--c-surface:238 238 238;--c-soft:200 200 200;--c-fg:17 17 17;--c-text:45 45 45;--c-muted:85 85 85;--c-red:221 75 57}
+:root[data-theme="dark"]{--c-bg:24 24 26;--c-surface:36 36 39;--c-soft:62 62 66;--c-fg:245 245 245;--c-text:210 210 210;--c-muted:160 160 165;--c-red:239 96 78}
+:root{--ink:rgb(var(--c-bg));--pine:rgb(var(--c-surface));--slateteal:rgb(var(--c-soft));--copper:rgb(var(--c-red));--gold:rgb(var(--c-red));--gold-soft:rgb(var(--c-red));--silver:rgb(var(--c-text));--coolslate:rgb(var(--c-muted));--gold-metal:linear-gradient(rgb(var(--c-red)),rgb(var(--c-red)));--line-soft:rgb(var(--c-fg)/.14);--card-bg:rgb(var(--c-surface))}
+html,body{background:var(--ink);color:var(--silver)}
+.hero-glow{display:none}
+.section-title,.page-title,.detail-title,.project-card-title,.skill-group-title,.footer-title,.contact-value{font-family:Unbounded,sans-serif;color:rgb(var(--c-fg))}
+.section-title{font-size:clamp(1.5rem,3.5vw,2.5rem)}
+.page-title,.detail-title{font-size:clamp(2rem,6vw,4rem)}
+#site-header{background:rgb(var(--c-bg)/.85);backdrop-filter:blur(8px)}
+.theme-toggle{border:1.5px solid rgb(var(--c-fg));color:rgb(var(--c-fg));border-radius:99px;padding:.35rem 1rem;font-size:.85rem}
+.mobile-menu{background:var(--ink)}
+.btn-gold{background:rgb(var(--c-red));color:#fff}
+.btn-ghost{color:rgb(var(--c-fg));border-color:rgb(var(--c-fg))}
+
+/* Hero scene */
+.scene{position:relative;overflow:hidden;min-height:100vh;padding-top:7rem;text-align:center;color:rgb(var(--c-fg));
+  background-image:radial-gradient(rgb(var(--c-fg)/.25) 1px,transparent 1.5px);background-size:96px 96px}
+.scene [data-depth]{translate:calc(var(--mx,0)*var(--d,0px)) calc(var(--my,0)*var(--d,0px));transition:translate .3s ease-out}
+.layer{position:absolute;left:-3%;width:106%;max-width:none;pointer-events:none}
+.layer-back{top:0;height:100%;object-fit:cover;opacity:.55}
+.layer-front{bottom:-20px;z-index:4}
+.red-block{position:absolute;top:6rem;left:50%;width:min(30vw,190px);height:300px;margin-left:calc(min(30vw,190px)/-2);background:rgb(var(--c-red))}
+.scene-head{position:relative;z-index:2;display:grid;justify-items:center;gap:1rem;padding:0 1rem;font-family:Unbounded,sans-serif}
+.scene-head>p:first-child{font-weight:800;text-transform:uppercase}
+.wave{display:grid;font-size:clamp(2.2rem,11vw,8.5rem);font-weight:800;line-height:1;margin:1.5rem 0}
+.wave span{grid-area:1/1;transform:skewY(-4deg);animation:slice 6s ease-in-out infinite}
+.wave span:first-child{clip-path:inset(0 0 45% 0)}
+.wave .outline{color:transparent;-webkit-text-stroke:1.5px rgb(var(--c-fg));clip-path:inset(55% 0 0 0);animation-direction:reverse}
+@keyframes slice{50%{translate:14px 0}}
+.scene-names{display:flex;justify-content:space-between;width:min(100%,900px);font-size:.75rem;text-transform:uppercase}
+.scene-intro{max-width:34rem;font-family:Inter,sans-serif;background:rgb(var(--c-bg)/.85);border-radius:12px;padding:.5rem 1rem}
+
+/* Fan of cards */
+.fan{position:relative;z-index:3;height:clamp(230px,38vw,430px);margin-top:3rem}
+.fan-card{position:absolute;left:50%;top:0;width:clamp(110px,18vw,230px);aspect-ratio:3/4.2;margin-left:calc(clamp(110px,18vw,230px)/-2);
+  padding:6px;background:#fff;border-radius:18px;box-shadow:0 20px 35px rgb(0 0 0/.25);transform-origin:50% 180%;rotate:calc(var(--n)*15deg);transition:translate .35s,scale .35s}
+.fan-card img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.fan-card:hover,.fan-card:focus-visible{translate:0 -28px;scale:1.07;z-index:5}
+
+/* Project cards as playing cards */
+.project-card{background:var(--pine);border:8px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 30px rgb(0 0 0/.18);rotate:-2deg;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:rotate .3s,transform .15s,box-shadow .3s}
+.project-card:nth-child(even){rotate:2deg}
+.project-card:nth-child(3n){background:#111;--c-fg:245 245 245;--c-text:210 210 210;--c-muted:160 160 165}
+.project-card:nth-child(3n+2){background:#dd4b39;--c-fg:255 255 255;--c-text:255 255 255;--c-muted:255 255 255;--c-red:255 255 255;--silver:#fff;--coolslate:#fff;--gold-soft:#fff}
+.project-card:hover{rotate:0deg;box-shadow:0 30px 45px rgb(0 0 0/.3)}
+.project-card-media{aspect-ratio:4/3;overflow:hidden}
+.project-card-media img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+@media (prefers-reduced-motion:reduce){.wave span{animation:none}.scene [data-depth],.project-card{translate:none;transform:none;transition:none}}
