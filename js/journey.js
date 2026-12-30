@@ -49,18 +49,47 @@
   let x = 16;
   let y = innerHeight - 100;
 
+  let running = false;
+  let red = '';
+  const readColour = () => { red = getComputedStyle(document.documentElement).getPropertyValue('--c-red').trim().split(' ').join(','); };
+
+  // The loop only runs while something is moving, then it sleeps.
   const frame = (now) => {
     const page = location.hash.slice(1).split('/')[0] || 'home';
     const progress = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const wide = innerWidth > 640;
-    // The path swings along the left side so it stays clear of the text.
     const tx = 12 + (still ? 0 : (1 - Math.cos(progress * Math.PI * 8)) * (wide ? 70 : 12));
     const ty = wide ? innerHeight * (still ? 0.82 : 0.2 + progress * 0.62) : innerHeight - 66;
-    x += (tx - x) * 0.08;
-    y += (ty - y) * 0.08;
+    x += (tx - x) * 0.14;
+    y += (ty - y) * 0.14;
     box.style.translate = `${x}px ${y}px`;
-    box.classList.toggle('away', page === 'home' && scrollY < innerHeight * 0.6);
+    const away = page === 'home' && scrollY < innerHeight * 0.6;
+    box.classList.toggle('away', away);
+    const moving = Math.abs(tx - x) + Math.abs(ty - y) > 1;
 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!still && !away && moving) trail.push({ x: x + (wide ? 38 : 26), y: y + (wide ? 38 : 26) + scrollY, t: now });
+    trail = trail.filter((p) => now - p.t < 1500);
+    ctx.lineCap = 'round';
+    ctx.font = '22px serif';
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1];
+      const b = trail[i];
+      const life = 1 - (now - b.t) / 1500;
+      ctx.strokeStyle = ctx.fillStyle = `rgba(${red},${Math.min(1, life * 1.2)})`;
+      ctx.lineWidth = 6 + life * 14;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y - scrollY);
+      ctx.lineTo(b.x, b.y - scrollY);
+      ctx.stroke();
+      if (i % 8 === 0) ctx.fillText('✦', b.x + Math.sin(i) * 26, b.y - scrollY);
+    }
+    running = moving || trail.length > 1;
+    if (running) requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const tell = () => {
+    const page = location.hash.slice(1).split('/')[0] || 'home';
     let next = pages[page];
     if (page === 'home') {
       next = 'Follow me, I’ll tell you my story.';
@@ -72,32 +101,30 @@
       clearTimeout(timer);
       timer = setTimeout(() => box.classList.add('rest'), 4500);
     }
-
-    // Trail points live in page coordinates, so scrolling stretches them like a plane's trail.
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!still && !box.classList.contains('away')) {
-      const r = wide ? 38 : 26;
-      trail.push({ x: x + r, y: y + r + scrollY, t: now });
-    }
-    trail = trail.filter((p) => now - p.t < 1600);
-    const red = getComputedStyle(document.documentElement).getPropertyValue('--c-red').trim().split(' ').join(',');
-    ctx.lineCap = 'round';
-    for (let i = 1; i < trail.length; i++) {
-      const a = trail[i - 1];
-      const b = trail[i];
-      if (Math.hypot(b.x - a.x, b.y - a.y) < 0.5) continue;
-      const life = 1 - (now - b.t) / 1600;
-      ctx.strokeStyle = `rgba(${red},${life * 0.7})`;
-      ctx.lineWidth = 2 + life * 10;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y - scrollY);
-      ctx.lineTo(b.x, b.y - scrollY);
-      ctx.stroke();
-      if (i % 6 === 0) { ctx.fillStyle = ctx.strokeStyle; ctx.fillText('✦', b.x + Math.sin(i) * 18, b.y - scrollY); }
-    }
-    requestAnimationFrame(frame);
+    wake();
   };
-  requestAnimationFrame(frame);
+  let waiting = false;
+  addEventListener('scroll', () => {
+    wake();
+    if (waiting) return;
+    waiting = true;
+    setTimeout(() => { waiting = false; tell(); }, 150);
+  }, { passive: true });
+  addEventListener('hashchange', () => setTimeout(tell, 50));
+  new MutationObserver(readColour).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  readColour();
+  tell();
+
+  if (!still) {
+    for (let i = 0; i < 10; i++) {
+      const petal = document.createElement('i');
+      petal.className = 'petal';
+      petal.style.cssText = `left:${i * 10}%;animation-duration:${9 + (i % 4) * 2}s;animation-delay:-${i * 1.7}s`;
+      document.body.append(petal);
+    }
+  }
+  const cut = new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add('cut')), { threshold: 0.15 });
+  document.querySelectorAll('.slash, .deck').forEach((el) => cut.observe(el));
 
   const form = document.getElementById('request');
   const subject = document.getElementById('subject');
