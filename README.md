@@ -24,6 +24,9 @@ The projects are not written in the HTML: they are rendered dynamically from a d
 
 ## Features
 
+- **Opening titles** (once per session, skippable), a **travelling sticker** that tells the story and leaves a trail, **hidden photo cards**, and a Lite / Dark switch
+- **Request form** with subject suggestions and an image attachment, delivered by email through FormSubmit
+- **Light and dark themes**, light by default
 - **Hash-based routing**: `#home`, `#about`, `#projects`, `#project/<id>`, `#contact`
   - Works with the browser back / forward buttons and with page refresh
   - Unknown routes show a custom 404 view
@@ -32,7 +35,7 @@ The projects are not written in the HTML: they are rendered dynamically from a d
   - `third` and `fourth` screenshots are optional: if they are not in the data, they are simply not displayed
   - Missing optional links (for example `liveDemo: null`) are hidden automatically
   - A missing image file falls back to an elegant placeholder
-- **Premium design**: editorial typography, dark pine / slate teal palette with gold accents
+- **Premium design**: light grey, black and red palette with a dark theme, Japanese-inspired drawn stickers
 - **Animations**: hero text reveal, scroll-triggered reveals, hover effects, smooth view transitions
   - Respects `prefers-reduced-motion`
 - **Fully responsive**: desktop, laptop, tablet and mobile (with a full-screen mobile menu)
@@ -46,7 +49,7 @@ The projects are not written in the HTML: they are rendered dynamically from a d
 | Styling | Tailwind CSS (Play CDN) + custom CSS |
 | Logic | Vanilla JavaScript (ES modules) |
 | Icons | Inline SVG sprite + [Devicon](https://devicon.dev/) |
-| Fonts | Cormorant Garamond, Inter (Google Fonts) |
+| Fonts | Unbounded, Inter (Google Fonts) |
 | Hosting | GitHub Pages |
 
 ## Project structure
@@ -55,9 +58,13 @@ The projects are not written in the HTML: they are rendered dynamically from a d
 my-portfolio/
 ├── index.html            # All views, navbar and footer
 ├── style.css             # Design system, components, animations
+├── journey.css             # Hero, sticker guide, request form
+├── theme.css             # Colour themes, hero scene, cards, buttons
 ├── README.md
 ├── js/
 │   ├── main.js           # Routing, project rendering, filters, project details
+│   ├── journey.js          # Sticker guide and form
+│   ├── effects.js        # Theme switch, parallax, card tilt
 │   ├── ui.js             # Scroll reveals, header behaviour, mobile menu
 │   └── data/
 │       └── projects.js   # Project data (single source of truth)
@@ -65,6 +72,8 @@ my-portfolio/
 │   ├── profile.png               # Hero portrait
 │   ├── profile-cutout.png        # Transparent portrait (About page)
 │   ├── preview.png               # Screenshot used in this README
+│   ├── me/                       # Photos on the home cards
+│   ├── scene/                    # Home background layers
 │   └── screenshots/
 │       └── <project-id>/         # <project-id>-main.png, -secondary.png, -third.png, -fourth.png
 └── files/

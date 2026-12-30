@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
-  const label = () => { button.textContent = root.dataset.theme === 'dark' ? '日' : '月'; };
+  const label = () => button.setAttribute('aria-checked', root.dataset.theme === 'dark');
   button.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
@@ -11,7 +11,7 @@
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const scene = document.querySelector('.scene');
+  const scene = document.querySelector('.scene') || document.createElement('div');
   scene.querySelectorAll('[data-depth]').forEach((el) => el.style.setProperty('--d', el.dataset.depth + 'px'));
   scene.addEventListener('pointermove', (e) => {
     scene.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));

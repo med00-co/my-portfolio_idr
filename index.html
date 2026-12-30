@@ -13,7 +13,8 @@
   <meta property="og:title" content="Mohamed Id irrami — Full-Stack Developer" />
   <meta property="og:description" content="Clean, responsive web applications built with HTML, Tailwind CSS and JavaScript. Full-Stack student at YouCode (UM6P Safi)." />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2625'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Georgia,serif' text-anchor='middle' fill='%23B8913A'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
 
   <!-- Critical CSS: the opening screen must work before Tailwind and style.css are ready -->
   <style>
@@ -141,6 +142,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap" />
   <link rel="stylesheet" href="theme.css" />
   <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="journey.css" />
 </head>
 
 <body class="is-loading bg-ink font-sans text-silver antialiased">
@@ -212,7 +214,7 @@
 
       <div class="flex items-center gap-4">
         <a href="files/CV_Mohamed_Id-irrami_en.pdf" download data-seal="書" class="seal-btn alt small hidden md:inline-flex">My CV</a>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme">月</button>
+        <button type="button" id="theme-toggle" class="mode" role="switch" aria-checked="false" aria-label="Dark mode"><span>☀ Lite</span><span>☾ Dark</span></button>
         <button id="menu-toggle" class="menu-toggle md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
@@ -238,25 +240,34 @@
     <section id="view-home" class="view" data-view="home" aria-label="Home">
 
       <!-- Hero -->
-      <div class="hero scene">
-        <img class="layer layer-back" data-depth="10" src="images/scene/hero-back.png" alt="" onerror="this.remove()" />
-        <div class="red-block" data-depth="18" aria-hidden="true"></div>
-        <div class="scene-head">
-          <p>Welcome<br />to my</p>
-          <h1 class="wave" data-depth="28" aria-label="Portfolio"><span aria-hidden="true">PORTFOLIO</span><span class="outline" aria-hidden="true">PORTFOLIO</span></h1>
-          <div class="scene-names"><span>Mohamed Id irrami</span><span>Full-Stack Developer</span></div>
-          <p class="scene-intro">I'm a full-stack student at YouCode, Safi. I build responsive web apps, and I'm learning PHP and Laravel next. Available May 2027 for a 2-month internship.</p>
-          <div class="flex flex-wrap justify-center gap-3"><a href="#projects" class="seal-btn" data-seal="作">See what I built</a><a href="#contact" class="seal-btn alt" data-seal="縁">Let's work together</a></div>
+      <div class="poster">
+        <p class="arc"><span>Mohamed Id irrami · 2026</span></p>
+        <div class="stage">
+          <h1 class="wave" aria-label="Portfolio"><span aria-hidden="true">PORTFOLIO</span><span class="outline" aria-hidden="true">PORTFOLIO</span></h1>
+          <img class="poster-me" src="images/sticker-full.png" onerror="this.onerror=null;this.src='images/sticker.png'" alt="Mohamed Id irrami" />
         </div>
-        <div class="fan" data-depth="14">
-          <figure class="fan-card" style="--n:-2" tabindex="0"><img src="images/me/me-devfest.jpg" alt="Mohamed at DevFest" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
-          <figure class="fan-card" style="--n:-1" tabindex="0"><img src="images/me/me-youcode.jpg" alt="Mohamed at YouCode" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
-          <figure class="fan-card" style="--n:0" tabindex="0"><img src="images/profile.png" alt="Mohamed Id irrami" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
-          <figure class="fan-card" style="--n:1" tabindex="0"><img src="images/me/me-yousec.jpg" alt="Mohamed with the YouSec club" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
-          <figure class="fan-card" style="--n:2" tabindex="0"><img src="images/me/me-event.jpg" alt="Mohamed at an event" onerror="this.onerror=null;this.src='images/profile.png'" /></figure>
+        <div class="poster-info">
+          <p>Full-stack student at YouCode, Safi.<br />I build web apps and I'm learning PHP, MySQL and Docker.<br />Open to a 2-month internship, May 2027.</p>
+          <ul>
+            <li><b>in</b><a href="https://www.linkedin.com/in/mohamed-id-irrami-500557334/" target="_blank" rel="noopener">Mohamed Id irrami</a></li>
+            <li><b>gh</b><a href="https://github.com/med00-co" target="_blank" rel="noopener">med00-co</a></li>
+            <li><b>@</b><a href="mailto:mohamedidirrami@gmail.com">mohamedidirrami@gmail.com</a></li>
+          </ul>
         </div>
-        <img class="layer layer-front" data-depth="34" src="images/scene/hero-front.png" alt="" onerror="this.remove()" />
+        <div class="band"><a href="#projects" class="seal-btn" data-seal="作">See what I built</a><a href="#contact" class="seal-btn alt" data-seal="縁">Request my services</a></div>
       </div>
+
+      <section class="deck" id="moments" aria-labelledby="deck-title">
+        <h2 class="section-title" id="deck-title">Hidden cards, real moments</h2>
+        <p>Four cards are face down. Click one to unhide it.</p>
+        <div class="secrets">
+<button type="button" class="secret" aria-pressed="false" aria-label="Reveal card: DevFest"><span class="face back"><b>MI</b><small>Click to unhide</small></span><span class="face front"><img src="images/me/me-devfest.jpg" alt="DevFest" loading="lazy" /><em>DevFest</em></span></button>
+<button type="button" class="secret" aria-pressed="false" aria-label="Reveal card: YouCode"><span class="face back"><b>MI</b><small>Click to unhide</small></span><span class="face front"><img src="images/me/me-youcode.jpg" alt="YouCode" loading="lazy" /><em>YouCode</em></span></button>
+<button type="button" class="secret" aria-pressed="false" aria-label="Reveal card: YouSec club"><span class="face back"><b>MI</b><small>Click to unhide</small></span><span class="face front"><img src="images/me/me-yousec.jpg" alt="YouSec club" loading="lazy" /><em>YouSec club</em></span></button>
+<button type="button" class="secret" aria-pressed="false" aria-label="Reveal card: On stage"><span class="face back"><b>MI</b><small>Click to unhide</small></span><span class="face front"><img src="images/me/me-event.jpg" alt="On stage" loading="lazy" /><em>On stage</em></span></button>
+        </div>
+        <button type="button" class="seal-btn" id="reveal-all" data-seal="書">Unhide all</button>
+      </section>
 
       <!-- About teaser -->
       <section class="section" aria-labelledby="about-teaser-title">
@@ -455,6 +466,24 @@
         </div>
       </div>
 
+      <section class="section pt-0" aria-labelledby="req-title">
+        <form class="request" id="request" action="https://formsubmit.co/mohamedidirrami@gmail.com" method="POST" enctype="multipart/form-data">
+          <div class="request-me"><img src="images/sticker.png" alt="" /><p>Request my services</p></div>
+          <div class="fields">
+            <h2 class="section-title" id="req-title">Tell me what you need</h2>
+            <p id="sent" role="status" hidden>Thank you, your request was sent.</p>
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Your email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Subject<input name="_subject" id="subject" required /></label>
+            <div class="chips" aria-label="Subject suggestions"><button type="button">Internship offer</button><button type="button">Website for my business</button><button type="button">Landing page</button><button type="button">Collaboration on a project</button></div>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <label>Image (optional, 5 MB max)<input type="file" name="attachment" accept="image/png,image/jpeg,image/webp" /></label>
+            <input type="hidden" name="_next" id="next" /><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden />
+            <button type="submit" class="seal-btn" data-seal="書">Send my request</button>
+          </div>
+        </form>
+      </section>
+
       <section class="section pt-0">
         <div class="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:px-10">
 
@@ -619,5 +648,6 @@
     })();
   </script>
   <script src="js/effects.js"></script>
+    <script src="js/journey.js"></script>
 </body>
 </html>
