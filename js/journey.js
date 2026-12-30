@@ -138,6 +138,4 @@
     file.setCustomValidity(file.files[0]?.size > 5 * 1024 * 1024 ? 'The image must be under 5 MB.' : '');
     file.reportValidity();
   });
-  document.getElementById('next').value = location.origin + location.pathname + '?sent=1#contact';
-  if (new URLSearchParams(location.search).has('sent')) document.getElementById('sent').hidden = false;
 })();

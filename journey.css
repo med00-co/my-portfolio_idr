@@ -101,3 +101,6 @@
 @media(max-width:640px){.petal:nth-of-type(n+6){display:none}}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.slash::before,.deck::before{transform:none;transition:none}}
 @media(min-width:900px){.poster-info>*{background:rgb(var(--c-bg)/.92);padding:.75rem 1rem;border-radius:14px;max-width:27%}}
+
+.samurai{width:clamp(130px,30vw,210px);margin:0 auto 1rem;filter:drop-shadow(0 10px 14px rgb(0 0 0/.3))}
+.motto p:first-of-type{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;color:rgb(var(--c-fg));margin-bottom:1rem}

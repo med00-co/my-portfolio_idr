@@ -25,7 +25,7 @@ The projects are not written in the HTML: they are rendered dynamically from a d
 ## Features
 
 - **Opening titles** (once per session, skippable), a **travelling sticker** that tells the story and leaves a trail, **hidden photo cards**, and a Lite / Dark switch
-- **Request form** with subject suggestions and an image attachment, delivered by email through FormSubmit
+- **Request form** with subject suggestions and an image attachment, delivered by email through a Google Apps Script (`apps-script/Code.gs`; paste its web app URL into `js/request.js`)
 - **Light and dark themes**, light by default
 - **Hash-based routing**: `#home`, `#about`, `#projects`, `#project/<id>`, `#contact`
   - Works with the browser back / forward buttons and with page refresh
